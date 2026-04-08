@@ -1,4 +1,5 @@
 <!-- sección 2 -->
+ <!--
 <div class="container mt-5">
   <div class="alert" [class.alert-primary]="form.get('modulo')?.value === 'CESAR'"
     [class.alert-info]="form.get('modulo')?.value === 'ATBASH'">
@@ -6,7 +7,7 @@
     <p class="text-center mb-1">Ricardo Ramírez Torres</p>
   </div>
 
-  <!-- sección 2.1 -->
+  <!-- sección 2.1 
   <form [formGroup]="form" (ngSubmit)="ejecutar()" class="card p-4 shadow-sm">
     <div class="row">
       <div class="col-md-6 mb-3">
@@ -43,7 +44,7 @@
         onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="Ej: 3">
     </div>
     }
-    <!-- sección 2.2 -->
+    <!-- sección 2.2 
     <div class="mb-3">
       <label class="form-label">Entrada de Texto:</label>
       <textarea formControlName="mensaje" class="form-control" rows="3" placeholder="Escribe aquí..."></textarea>
@@ -54,11 +55,85 @@
     </button>
   </form>
 
-  <!-- sección 2.3 -->
+  <!-- sección 2.3 
   @if (resultado) {
   <div class="mt-4 p-4 bg-white border rounded shadow-sm">
     <h4>Resultado Final:</h4>
     <p class="display-6 text-break">{{ resultado }}</p>
+  </div>
+  }
+</div>-->
+
+<div class="container mt-5">
+  <div class="alert" [class.alert-primary]="form.get('modulo')?.value === 'CESAR'"
+    [class.alert-info]="form.get('modulo')?.value === 'ATBASH'">
+    <h2 class="text-center">CIFRADO Y DESCIFRADO</h2>
+    <p class="text-center mb-1">Ricardo Ramírez Torres</p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="ejecutar()" class="card p-4 shadow-sm">
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label font-weight-bold">Seleccionar Tipo de Cifrado:</label>
+        <select formControlName="modulo" class="form-select">
+          <option value="CESAR">Cifrado César</option>
+          <option value="ATBASH">Cifrado Atbash</option>
+        </select>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label font-weight-bold">Acción:</label>
+        <div class="btn-group w-100">
+          <input type="radio" class="btn-check" formControlName="operacion" value="CIFRAR" id="cifrar">
+          <label class="btn btn-outline-success" for="cifrar">Cifrar</label>
+
+          <input type="radio" class="btn-check" formControlName="operacion" value="DESCIFRAR" id="descifrar">
+          <label class="btn btn-outline-danger" for="descifrar">Descifrar</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Conjunto de Caracteres (Base ASCII):</label>
+      <input type="text" formControlName="alfabeto" class="form-control text-monospace">
+      <small class="text-muted">Solo se procesarán los caracteres incluidos en esta lista.</small>
+    </div>
+
+    @if (form.get('modulo')?.value === 'CESAR' && form.get('operacion')?.value === 'DESCIFRAR') {
+    <div class="form-check form-switch mb-3">
+      <input class="form-check-input" type="checkbox" formControlName="deteccionAutomatica" id="autoDetect">
+      <label class="form-check-label" for="autoDetect">Detección automática de desplazamiento (Español)</label>
+    </div>
+    }
+
+    @if (form.get('modulo')?.value === 'CESAR' && (form.get('operacion')?.value === 'CIFRAR' || !form.get('deteccionAutomatica')?.value)) {
+    <div class="mb-3">
+      <label class="form-label">Desplazamiento (Key):</label>
+      <input type="number" formControlName="desplazamiento" class="form-control" step="1"
+        onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="Ej: 3">
+    </div>
+    }
+
+    <div class="mb-3">
+      <label class="form-label">Entrada de Texto:</label>
+      <textarea formControlName="mensaje" class="form-control" rows="3" placeholder="Escribe aquí..."></textarea>
+    </div>
+
+    <button type="submit" [disabled]="form.invalid" class="btn btn-dark btn-lg w-100">
+      PROCESAR {{ form.get('modulo')?.value }}
+    </button>
+  </form>
+
+  @if (resultado) {
+  <div class="mt-4 p-4 bg-white border rounded shadow-sm">
+    <h4>Resultado Final:</h4>
+    <p class="display-6 text-break">{{ resultado }}</p>
+    
+    @if (desplazamientoDetectado !== null && form.get('deteccionAutomatica')?.value) {
+      <div class="alert alert-success mt-3 mb-0">
+        <strong>Desplazamiento detectado automáticamente:</strong> {{ desplazamientoDetectado }}
+      </div>
+    }
   </div>
   }
 </div>
